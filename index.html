@@ -12,16 +12,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>/* Scroll-reveal animation sirf real users ke liye. Google/AdSense bots ko poora content seedha dikhta hai. */
 if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.test(navigator.userAgent||"")){document.documentElement.classList.add("js-anim");}</script>
-<script>try{if(localStorage.getItem("trendly_auth")==="1"){document.documentElement.classList.add("was-in");var sv=JSON.parse(localStorage.getItem("trendly_view")||"null");if(sv&&sv.v==="story")document.documentElement.classList.add("was-story")}var th=localStorage.getItem("trendly_theme");if(th==="dark"||th==="light")document.documentElement.dataset.theme=th;var pm=localStorage.getItem("trendly_mode");if(pm==="hook"||pm==="ct"||pm==="prompt"||pm==="wm"){document.documentElement.classList.add("pre-mode");setTimeout(function(){document.documentElement.classList.remove("pre-mode")},2500)}}catch(e){}</script>
+<script>try{if(localStorage.getItem("trendly_auth")==="1"){document.documentElement.classList.add("was-in");var sv=JSON.parse(localStorage.getItem("trendly_view")||"null");if(sv&&sv.v==="story")document.documentElement.classList.add("was-story")}var th=localStorage.getItem("trendly_theme");if(th==="dark"||th==="light")document.documentElement.dataset.theme=th;var pm=localStorage.getItem("trendly_mode");if(pm==="rpm"||pm==="ct"||pm==="prompt"||pm==="wm"){document.documentElement.classList.add("pre-mode");setTimeout(function(){document.documentElement.classList.remove("pre-mode")},2500)}}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="any" href="./assets/logo-Bx-P9irx.jpg?v=2">
 <link rel="shortcut icon" type="image/png" href="./assets/logo-Bx-P9irx.jpg?v=2">
 <link rel="apple-touch-icon" href="./assets/logo-Bx-P9irx.jpg?v=2">
 <meta name="theme-color" content="#10A37F">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
-  <script type="module" crossorigin src="./assets/main-CrsVW6dY.js"></script>
+  <script type="module" crossorigin src="./assets/main-DxEouRdc.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-axk1WA_r.js">
   <link rel="stylesheet" crossorigin href="./assets/main-BYCWOBRS.css">
-  <link rel="stylesheet" crossorigin href="./assets/style-CyU7tv9Z.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-Dv_XJmXE.css">
 </head>
 <body>
 
@@ -77,29 +77,11 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
       </div>
     </div>
   </header>
-  <div class="ad-desktop" style="text-align:center;margin:8px 0 0">
-<script>
-  atOptions = {
-    'key' : 'ccd53443a51fa412180b5f5882df9c92',
-    'format' : 'iframe',
-    'height' : 90,
-    'width' : 728,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bicea.org/22/ccd53443a51fa412180b5f5882df9c92"></script>
+<div class="ad-desktop ad-slot">
+  <iframe src="ad728.html" width="728" height="90" scrolling="no" title="Advertisement" style="border:0;max-width:100%"></iframe>
 </div>
-<div class="ad-mobile" style="text-align:center;margin:8px 0 0">
-<script>
-  atOptions = {
-    'key' : 'd46e95f58b14284e03badf98e7cd0705',
-    'format' : 'iframe',
-    'height' : 50,
-    'width' : 320,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bicea.org/22/d46e95f58b14284e03badf98e7cd0705"></script>
+<div class="ad-mobile ad-slot">
+  <iframe src="ad320.html" width="320" height="50" scrolling="no" title="Advertisement" style="border:0;max-width:100%"></iframe>
 </div>
   <main>
     <div class="glow" aria-hidden="true"></div>
@@ -116,8 +98,8 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
     <!-- Mode switch: Suggestion (hook check) <-> Tags & Hashtags. The label swaps when you click it. -->
 <div class="modebar">
   <button class="modebtn" id="modeBtn" type="button" aria-label="Switch mode">
-    <span class="mode-ic" id="modeIc" aria-hidden="true"><i class="fa-solid fa-lightbulb"></i></span>
-    <span id="modeLbl">Suggestion</span>
+    <span class="mode-ic" id="modeIc" aria-hidden="true"><i class="fa-solid fa-dollar-sign"></i></span>
+    <span id="modeLbl">RPM Calculator</span>
   </button>
   <button class="modebtn" id="ctBtn" type="button" aria-label="Competitor tools">
     <span class="mode-ic" id="ctIc" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span>
@@ -147,7 +129,59 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
       <div class="fname" id="fname"></div>
       <div class="preview" id="preview"></div>
     </div>
+<!-- ===== YouTube RPM Calculator ===== -->
+<section class="rpm-card hidden" id="rpmResults" aria-label="YouTube revenue calculator">
+  <div class="rpm-form">
+    <div class="rpm-field">
+      <label for="rpmFormat">Video format</label>
+      <select id="rpmFormat">
+        <option value="shorts">YouTube Shorts</option>
+        <option value="long">Long-form video</option>
+      </select>
+    </div>
+    <div class="rpm-field">
+      <label for="rpmCountry">Audience country</label>
+      <select id="rpmCountry">
+        <option value="US" selected>United States</option>
+        <option value="UK">United Kingdom</option>
+        <option value="CA">Canada</option>
+        <option value="AU">Australia</option>
+        <option value="IN">India</option>
+        <option value="GLOBAL">Global average</option>
+      </select>
+    </div>
+    <div class="rpm-field full">
+      <label for="rpmNiche">Channel niche</label>
+      <select id="rpmNiche">
+        <option value="tech" selected>Tech &amp; AI</option>
+        <option value="finance">Finance &amp; Investing</option>
+        <option value="business">Business &amp; Make Money</option>
+        <option value="education">Education &amp; Documentary</option>
+        <option value="gaming">Gaming</option>
+        <option value="entertainment">Entertainment &amp; Vlogs</option>
+      </select>
+    </div>
+    <div class="rpm-field full">
+      <label for="rpmViews">Views <output id="rpmViewsTxt">2.5M</output></label>
+      <input type="number" id="rpmViews" value="2500000" min="0" step="1000" inputmode="numeric">
+      <input type="range" id="rpmSlider" class="rpm-range" min="10000" max="50000000" step="10000" value="2500000" aria-label="Views slider">
+      <div class="rpm-presets">
+        <button type="button" data-v="10000">10K</button>
+        <button type="button" data-v="100000">100K</button>
+        <button type="button" data-v="1000000">1M</button>
+        <button type="button" data-v="10000000">10M</button>
+      </div>
+    </div>
+    <button type="button" class="btn full" id="rpmCalcBtn">Calculate earnings</button>
+  </div>
 
+  <div class="rpm-out" aria-live="polite">
+    <div class="rpm-stat main"><small>Estimated ad revenue (USD)</small><b id="rpmMonthlyOut">$0 - $0</b></div>
+    <div class="rpm-stat"><small>RPM (per 1,000 views)</small><b id="rpmRangeOut">$0 - $0</b></div>
+    <div class="rpm-stat"><small>Potential brand deal</small><b id="rpmBrandOut">$0 - $0</b></div>
+  </div>
+  <p class="rpm-note">These are estimates, not guaranteed earnings. Actual revenue depends on your audience, season, ad demand and monetization status. Trenndly is not affiliated with YouTube.</p>
+</section>
     <!-- Competitor box: 2 tabs + 1 ya 2 links (box ka size wahi) -->
 <div class="drop ct-drop hidden" id="ctInput">
     <div class="ct-box">
@@ -239,11 +273,11 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
   try {
     document.documentElement.classList.remove("pre-mode");
     var m = localStorage.getItem("trendly_mode");
-    if (m !== "hook" && m !== "ct" && m !== "prompt" && m !== "wm") return;
+    if (m !== "rpm" && m !== "ct" && m !== "prompt" && m !== "wm") return;
     var FILM = '<i class="fa-solid fa-film"></i>', HASH = '<i class="fa-solid fa-hashtag"></i>',
         BULB = '<i class="fa-solid fa-lightbulb"></i>', CHART = '<i class="fa-solid fa-chart-line"></i>';
     var T = {
-      hook: { t: "How strong is your video's hook?", s: "Score your hook and get stronger lines",
+      rpm: { t: "YouTube Money & RPM Calculator", s: "Estimate US & global YouTube earnings by niche and views",
               tg: "Tags & Hashtags", ti: HASH, cl: "Competitor", ci: CHART, pl: "Video Prompt", pi: FILM },
       ct:   { t: "Compare your video with a competitor", s: "Find the tags your competitor is using",
               tg: "Suggestion", ti: BULB, cl: "Tags & Hashtags", ci: HASH, pl: "Video Prompt", pi: FILM },
@@ -259,7 +293,11 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
     g("ctLbl").textContent = T.cl;    g("ctIc").innerHTML = T.ci;
     g("pLbl").textContent = T.pl;     g("pIc").innerHTML = T.pi;
         if (m === "wm") { g("wmLbl").textContent = "Tags & Hashtags"; g("wmIc").innerHTML = HASH; }
-    if (m === "hook") g("modeBtn").classList.add("is-hook");
+    if (m === "rpm") {
+      g("modeBtn").classList.add("is-hook");
+      g("drop").classList.add("hidden");
+      g("rpmResults").classList.remove("hidden");
+    }
     if (m === "wm") {
       g("wmBtn").classList.add("is-hook");
       g("drop").classList.add("hidden");
@@ -346,47 +384,6 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
       </div>
     </div>
 
-    <!-- ===== Results: suggestion mode (hook score + stronger hook lines) ===== -->
-    <div class="results hidden" id="hookResults">
-      <div class="box score">
-        <div class="ring">
-          <svg viewBox="0 0 44 44" aria-hidden="true"><circle class="rt" cx="22" cy="22" r="19"/><circle class="rf" id="hRingFill" cx="22" cy="22" r="19"/></svg>
-          <b id="hScoreNum">0</b>
-        </div>
-        <div class="score-txt">
-          <h3>Hook score</h3>
-          <p id="hScoreMsg"></p>
-          <p class="hverdict" id="hVerdict"></p>
-        </div>
-      </div>
-
-      <div class="box hnote hidden" id="hNote" role="status"></div>
-
-      <div class="box">
-        <header><h3>Your current hook<small id="hLang"></small></h3></header>
-        <p class="hcur" id="hCurrent"></p>
-        <div class="plists">
-          <div><div class="plist-h">What works</div><ul class="plist good" id="hGood"></ul></div>
-          <div><div class="plist-h">What to fix</div><ul class="plist bad" id="hBad"></ul></div>
-        </div>
-      </div>
-
-      <div class="box hidden" id="hSuggestBox">
-        <header><h3>Stronger hook lines<small>tap Copy to use one</small></h3></header>
-        <ul class="titles hooks" id="hHooks"></ul>
-      </div>
-
-      <div class="box hidden" id="hTipsBox">
-        <header><h3>Quick tips</h3></header>
-        <ul class="tips" id="hTips"></ul>
-      </div>
-
-      <div class="box hidden" id="hTrendBox">
-        <header><h3>Trending searches on your topic<small>YouTube, Google, DuckDuckGo</small></h3></header>
-        <div class="tagchips trend" id="hTrend"></div>
-        <p class="chip-hint">Tap a phrase to copy it.</p>
-      </div>
-    </div>
     <!-- ===== Video Prompt results ===== -->
     <div class="results hidden" id="pmResults">
       <div class="box">
@@ -540,7 +537,7 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
       <p class="sec-lead rv">Seven free tools in one place</p>
       <div class="cards">
         <div class="card rv"><span class="fi">1</span><h3>Tags, hashtags &amp; titles</h3><p>SEO-ready tags, keywords and five title ideas, with an estimated SEO score</p></div>
-        <div class="card rv"><span class="fi">2</span><h3>Hook check</h3><p>Score the first 10 seconds of your video and get stronger opening lines</p></div>
+        <div class="card rv"><span class="fi">2</span><h3>RPM Calculator</h3><p>Estimate YouTube AdSense earnings and brand deals for US and global views</p></div>
         <div class="card rv"><span class="fi">3</span><h3>Tag Finder</h3><p>Paste any YouTube link to see its tags, stats and viral score</p></div>
         <div class="card rv"><span class="fi">4</span><h3>Competitor compare</h3><p>See which tags your competitor uses that your video is missing</p></div>
         <div class="card rv"><span class="fi">5</span><h3>Channel Planner</h3><p>Find the best weekday to upload, based on your channel's past views</p></div>
@@ -1142,6 +1139,24 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
 
   hook("go", true);      // Analyze video + Check my hook
   hook("stGen", false);  // Viral Stories: Generate 5 stories
+})();
+</script>
+<script>
+(function () {
+  var v = document.getElementById("rpmViews"), s = document.getElementById("rpmSlider"),
+      t = document.getElementById("rpmViewsTxt");
+  function show(n) {
+    t.textContent = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(n || 0);
+  }
+  [v, s].forEach(function (el) { el.addEventListener("input", function () { show(+el.value); }); });
+  document.querySelectorAll(".rpm-presets button").forEach(function (b) {
+    b.onclick = function () {
+      v.value = s.value = b.dataset.v;
+      v.dispatchEvent(new Event("input", { bubbles: true }));
+      document.getElementById("rpmCalcBtn").click();
+    };
+  });
+  show(+v.value);
 })();
 </script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>

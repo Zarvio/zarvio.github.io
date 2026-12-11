@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:transparent;overflow:hidden}</style></head><body>
+<script>atOptions = { 'key' : 'd46e95f58b14284e03badf98e7cd0705', 'format' : 'iframe', 'height' : 50, 'width' : 320, 'params' : {} };</script>
+<script data-cfasync="false" src="https://bicea.org/22/d46e95f58b14284e03badf98e7cd0705"></script>
+<script>
+(function () {
+  var sent = false;
+  function ok() {
+    if (sent || !document.querySelector("iframe")) return;
+    sent = true; parent.postMessage({ adSlot: "ok" }, location.origin);
+  }
+  new MutationObserver(ok).observe(document.documentElement, { childList: true, subtree: true });
+  ok(); setTimeout(ok, 3000);
+})();
+</script></body></html>
