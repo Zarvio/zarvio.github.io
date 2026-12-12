@@ -18,10 +18,10 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
 <link rel="apple-touch-icon" href="./assets/logo-Bx-P9irx.jpg?v=2">
 <meta name="theme-color" content="#10A37F">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
-  <script type="module" crossorigin src="./assets/main-DxEouRdc.js"></script>
+  <script type="module" crossorigin src="./assets/main-D7Mz9tcN.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-axk1WA_r.js">
   <link rel="stylesheet" crossorigin href="./assets/main-BYCWOBRS.css">
-  <link rel="stylesheet" crossorigin href="./assets/style-Dv_XJmXE.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-BmH1FZ7p.css">
 </head>
 <body>
 
@@ -40,10 +40,10 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
       <a href="#how">How it works</a>
       <a href="#sample">Sample</a>
       <a href="#tools">Tools</a>
-      <a href="blog.html">Blog</a>
-      <a href="faq.html">FAQ</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+      <a href="/blog">Blog</a>
+      <a href="/faq">FAQ</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
     </nav>
 
     <div class="right">
@@ -71,7 +71,7 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
         <button class="avatar" id="avatarBtn" aria-haspopup="true" aria-expanded="false" aria-label="Account menu"></button>
         <div class="pop hidden" id="pop" role="menu">
           <div class="pop-email" id="popEmail"></div>
-          <a class="pop-item hidden" id="adminLink" href="admin.html" role="menuitem">Admin panel</a>
+          <a class="pop-item hidden" id="adminLink" href="/admin" role="menuitem">Admin panel</a>
           <button class="pop-item" id="logoutBtn" role="menuitem">Log out</button>
         </div>
       </div>
@@ -95,7 +95,7 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
     <h1 class="headline" id="heroTitle">What video are we optimizing today?</h1>
     <p class="sub" id="heroSub">Tags, hashtags and titles for YouTube</p>
 
-    <!-- Mode switch: Suggestion (hook check) <-> Tags & Hashtags. The label swaps when you click it. -->
+
 <div class="modebar">
   <button class="modebtn" id="modeBtn" type="button" aria-label="Switch mode">
     <span class="mode-ic" id="modeIc" aria-hidden="true"><i class="fa-solid fa-dollar-sign"></i></span>
@@ -129,13 +129,13 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
       <div class="fname" id="fname"></div>
       <div class="preview" id="preview"></div>
     </div>
-<!-- ===== YouTube RPM Calculator ===== -->
+<!-- index.html: purana poora <section id="rpmResults"> ... </section> hata kar ye lagao -->
 <section class="rpm-card hidden" id="rpmResults" aria-label="YouTube revenue calculator">
   <div class="rpm-form">
     <div class="rpm-field">
       <label for="rpmFormat">Video format</label>
       <select id="rpmFormat">
-        <option value="shorts">YouTube Shorts</option>
+        <option value="shorts" selected>YouTube Shorts</option>
         <option value="long">Long-form video</option>
       </select>
     </div>
@@ -146,25 +146,74 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
         <option value="UK">United Kingdom</option>
         <option value="CA">Canada</option>
         <option value="AU">Australia</option>
+        <option value="NZ">New Zealand</option>
         <option value="IN">India</option>
+        <option value="PK">Pakistan</option>
+        <option value="BD">Bangladesh</option>
+        <option value="NP">Nepal</option>
+        <option value="DE">Germany</option>
+        <option value="FR">France</option>
+        <option value="NL">Netherlands</option>
+        <option value="CH">Switzerland</option>
+        <option value="NO">Norway</option>
+        <option value="SE">Sweden</option>
+        <option value="DK">Denmark</option>
+        <option value="IT">Italy</option>
+        <option value="ES">Spain</option>
+        <option value="AE">United Arab Emirates</option>
+        <option value="SA">Saudi Arabia</option>
+        <option value="SG">Singapore</option>
+        <option value="JP">Japan</option>
+        <option value="KR">South Korea</option>
+        <option value="ID">Indonesia</option>
+        <option value="PH">Philippines</option>
+        <option value="BR">Brazil</option>
+        <option value="MX">Mexico</option>
+        <option value="ZA">South Africa</option>
+        <option value="NG">Nigeria</option>
         <option value="GLOBAL">Global average</option>
       </select>
     </div>
-    <div class="rpm-field full">
-      <label for="rpmNiche">Channel niche</label>
+    <div class="rpm-field">
+      <label for="rpmNiche">Channel category</label>
       <select id="rpmNiche">
         <option value="tech" selected>Tech &amp; AI</option>
         <option value="finance">Finance &amp; Investing</option>
         <option value="business">Business &amp; Make Money</option>
+        <option value="realestate">Real Estate</option>
         <option value="education">Education &amp; Documentary</option>
+        <option value="health">Health &amp; Fitness</option>
+        <option value="auto">Cars &amp; Bikes</option>
+        <option value="travel">Travel</option>
+        <option value="beauty">Beauty &amp; Fashion</option>
+        <option value="food">Food &amp; Cooking</option>
+        <option value="news">News &amp; Politics</option>
+        <option value="sports">Sports</option>
         <option value="gaming">Gaming</option>
         <option value="entertainment">Entertainment &amp; Vlogs</option>
+        <option value="comedy">Comedy</option>
+        <option value="pets">Pets &amp; Animals</option>
+        <option value="music">Music</option>
+        <option value="kids">Kids</option>
+      </select>
+    </div>
+    <div class="rpm-field">
+      <label for="rpmPerMonth">Videos per month</label>
+      <select id="rpmPerMonth">
+        <option value="1">1 video</option>
+        <option value="2">2 videos</option>
+        <option value="4">4 videos</option>
+        <option value="8">8 videos</option>
+        <option value="12">12 videos</option>
+        <option value="20">20 videos</option>
+        <option value="30" selected>30 videos</option>
+        <option value="60">60 videos</option>
       </select>
     </div>
     <div class="rpm-field full">
-      <label for="rpmViews">Views <output id="rpmViewsTxt">2.5M</output></label>
-      <input type="number" id="rpmViews" value="2500000" min="0" step="1000" inputmode="numeric">
-      <input type="range" id="rpmSlider" class="rpm-range" min="10000" max="50000000" step="10000" value="2500000" aria-label="Views slider">
+      <label for="rpmViews">Views per video <output id="rpmViewsTxt">0</output></label>
+      <input type="number" id="rpmViews" value="0" min="0" step="1000" inputmode="numeric">
+      <input type="range" id="rpmSlider" class="rpm-range" min="0" max="50000000" step="10000" value="0" aria-label="Views slider">
       <div class="rpm-presets">
         <button type="button" data-v="10000">10K</button>
         <button type="button" data-v="100000">100K</button>
@@ -174,11 +223,13 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
     </div>
     <button type="button" class="btn full" id="rpmCalcBtn">Calculate earnings</button>
   </div>
-
   <div class="rpm-out" aria-live="polite">
-    <div class="rpm-stat main"><small>Estimated ad revenue (USD)</small><b id="rpmMonthlyOut">$0 - $0</b></div>
-    <div class="rpm-stat"><small>RPM (per 1,000 views)</small><b id="rpmRangeOut">$0 - $0</b></div>
-    <div class="rpm-stat"><small>Potential brand deal</small><b id="rpmBrandOut">$0 - $0</b></div>
+    <div class="rpm-stat main"><small>Estimated ad revenue per video (USD)</small><b id="rpmVideoOut">$0 - $0</b></div>
+        <div class="rpm-pair" id="rpmPair">
+      <div class="rpm-stat"><small>Monthly</small><b id="rpmMonthlyOut">$0 - $0</b></div>
+      <div class="rpm-stat"><small>Yearly</small><b id="rpmYearlyOut">$0 - $0</b></div>
+    </div>
+    <div class="rpm-stat wide"><small>RPM (per 1,000 views)</small><b id="rpmRangeOut">$0 - $0</b></div>
   </div>
   <p class="rpm-note">These are estimates, not guaranteed earnings. Actual revenue depends on your audience, season, ad demand and monetization status. Trenndly is not affiliated with YouTube.</p>
 </section>
@@ -277,14 +328,14 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
     var FILM = '<i class="fa-solid fa-film"></i>', HASH = '<i class="fa-solid fa-hashtag"></i>',
         BULB = '<i class="fa-solid fa-lightbulb"></i>', CHART = '<i class="fa-solid fa-chart-line"></i>';
     var T = {
-      rpm: { t: "YouTube Money & RPM Calculator", s: "Estimate US & global YouTube earnings by niche and views",
+      rpm: { t: "YouTube Money & RPM Calculator", s: "Estimate your YouTube earnings",
               tg: "Tags & Hashtags", ti: HASH, cl: "Competitor", ci: CHART, pl: "Video Prompt", pi: FILM },
       ct:   { t: "Compare your video with a competitor", s: "Find the tags your competitor is using",
-              tg: "Suggestion", ti: BULB, cl: "Tags & Hashtags", ci: HASH, pl: "Video Prompt", pi: FILM },
+              tg: "RPM Calculator", ti: '<i class="fa-solid fa-dollar-sign"></i>', cl: "Tags & Hashtags", ci: HASH, pl: "Video Prompt", pi: FILM },
       prompt: { t: "Turn any idea into an AI video prompt", s: "Add a video, an idea, or both",
-              tg: "Suggestion", ti: BULB, cl: "Competitor", ci: CHART, pl: "Tags & Hashtags", pi: HASH },
+              tg: "RPM Calculator", ti: '<i class="fa-solid fa-dollar-sign"></i>', cl: "Competitor", ci: CHART, pl: "Tags & Hashtags", pi: HASH },
       wm:   { t: "Remove watermark from your video", s: "Clean, fast and invisible",
-              tg: "Suggestion", ti: BULB, cl: "Competitor", ci: CHART, pl: "Video Prompt", pi: FILM }
+              tg: "RPM Calculator", ti: '<i class="fa-solid fa-dollar-sign"></i>', cl: "Competitor", ci: CHART, pl: "Video Prompt", pi: FILM }
     }[m];
     var g = function (i) { return document.getElementById(i); };
     g("heroTitle").textContent = T.t;
@@ -537,7 +588,7 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
       <p class="sec-lead rv">Seven free tools in one place</p>
       <div class="cards">
         <div class="card rv"><span class="fi">1</span><h3>Tags, hashtags &amp; titles</h3><p>SEO-ready tags, keywords and five title ideas, with an estimated SEO score</p></div>
-        <div class="card rv"><span class="fi">2</span><h3>RPM Calculator</h3><p>Estimate YouTube AdSense earnings and brand deals for US and global views</p></div>
+        <div class="card rv"><span class="fi">2</span><h3>RPM Calculator</h3><p>Estimate YouTube AdSense earnings per video, month and year</p></div>
         <div class="card rv"><span class="fi">3</span><h3>Tag Finder</h3><p>Paste any YouTube link to see its tags, stats and viral score</p></div>
         <div class="card rv"><span class="fi">4</span><h3>Competitor compare</h3><p>See which tags your competitor uses that your video is missing</p></div>
         <div class="card rv"><span class="fi">5</span><h3>Channel Planner</h3><p>Find the best weekday to upload, based on your channel's past views</p></div>
@@ -561,11 +612,11 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
 <section class="sec" id="more">
     <h2 class="rv">Want to know more?</h2>
     <div class="cards">
-     <a class="card rv" href="about.html" style="text-decoration:none;color:inherit">
+     <a class="card rv" href="/about" style="text-decoration:none;color:inherit">
         <h3>Everything you need to rank &rarr;</h3>
         <p>Smart tags, hashtags, keywords, titles, SEO score, hook check, Tag Finder and more</p>
       </a>
-           <a class="card rv" href="faq.html" style="text-decoration:none;color:inherit">
+           <a class="card rv" href="/faq" style="text-decoration:none;color:inherit">
         <h3>Frequently asked questions &rarr;</h3>
         <p>Is it free? What happens to my video? What does Suggestion do? Read all answers</p>
       </a>
@@ -574,17 +625,17 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
   <section class="sec" id="blogsec">
   <h2 class="rv">Learn YouTube growth</h2>
   <div class="cards">
-    <a class="card rv" href="youtube-tags-guide.html" style="text-decoration:none;color:inherit"><h3>How to write YouTube tags</h3><p>What tags really do and how to choose them</p></a>
-    <a class="card rv" href="youtube-title-guide.html" style="text-decoration:none;color:inherit"><h3>Write better titles</h3><p>Clear, click-worthy and honest</p></a>
-    <a class="card rv" href="youtube-hook-guide.html" style="text-decoration:none;color:inherit"><h3>Strong video hooks</h3><p>Make your first 10 seconds count</p></a>
-        <a class="card rv" href="youtube-shorts-growth-guide.html" style="text-decoration:none;color:inherit"><h3>Grow on YouTube Shorts</h3><p>Hooks, length, loops and a two-week plan</p></a>
-    <a class="card rv" href="youtube-thumbnail-guide.html" style="text-decoration:none;color:inherit"><h3>Design better thumbnails</h3><p>Size, rules and what really gets clicks</p></a>
-    <a class="card rv" href="youtube-description-guide.html" style="text-decoration:none;color:inherit"><h3>Write a useful description</h3><p>First lines, chapters, links and hashtags</p></a>
-    <a class="card rv" href="youtube-retention-guide.html" style="text-decoration:none;color:inherit"><h3>Read audience retention</h3><p>Understand your YouTube Studio numbers</p></a>
-    <a class="card rv" href="ai-video-prompt-guide.html" style="text-decoration:none;color:inherit"><h3>Write AI video prompts</h3><p>Scene-by-scene prompts that work better</p></a>
-    <a class="card rv" href="youtube-ai-content-disclosure-guide.html" style="text-decoration:none;color:inherit"><h3>Disclose AI content</h3><p>YouTube's rules in plain language</p></a>
+    <a class="card rv" href="/youtube-tags-guide" style="text-decoration:none;color:inherit"><h3>How to write YouTube tags</h3><p>What tags really do and how to choose them</p></a>
+    <a class="card rv" href="/youtube-title-guide" style="text-decoration:none;color:inherit"><h3>Write better titles</h3><p>Clear, click-worthy and honest</p></a>
+    <a class="card rv" href="/youtube-hook-guide" style="text-decoration:none;color:inherit"><h3>Strong video hooks</h3><p>Make your first 10 seconds count</p></a>
+        <a class="card rv" href="/youtube-shorts-growth-guide" style="text-decoration:none;color:inherit"><h3>Grow on YouTube Shorts</h3><p>Hooks, length, loops and a two-week plan</p></a>
+    <a class="card rv" href="/youtube-thumbnail-guide" style="text-decoration:none;color:inherit"><h3>Design better thumbnails</h3><p>Size, rules and what really gets clicks</p></a>
+    <a class="card rv" href="/youtube-description-guide" style="text-decoration:none;color:inherit"><h3>Write a useful description</h3><p>First lines, chapters, links and hashtags</p></a>
+    <a class="card rv" href="/youtube-retention-guide" style="text-decoration:none;color:inherit"><h3>Read audience retention</h3><p>Understand your YouTube Studio numbers</p></a>
+    <a class="card rv" href="/ai-video-prompt-guide" style="text-decoration:none;color:inherit"><h3>Write AI video prompts</h3><p>Scene-by-scene prompts that work better</p></a>
+    <a class="card rv" href="/youtube-ai-content-disclosure-guide" style="text-decoration:none;color:inherit"><h3>Disclose AI content</h3><p>YouTube's rules in plain language</p></a>
   </div>
-  <p style="text-align:center;margin-top:18px"><a href="blog.html">See all articles &rarr;</a></p>
+  <p style="text-align:center;margin-top:18px"><a href="/blog">See all articles &rarr;</a></p>
 </section>
 <section class="sec" id="about-trenndly">
   <h2 class="rv">What is Trenndly?</h2>
@@ -592,19 +643,19 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
     <p>Trenndly is a free toolkit for YouTube creators. Upload a video and it watches the visuals and listens to the audio to suggest tags, hashtags, keywords and five title ideas, with an estimated SEO score so you can see how complete your metadata is. Everything is made to be copied straight into YouTube Studio, and you stay in control of what you publish.</p>
 
     <h3>Why metadata still matters</h3>
-    <p>YouTube understands your video from its title, thumbnail, description, spoken words and the way viewers react. Tags play a smaller role than many people think, but a clear title and a useful description help the right viewers find you. Trenndly helps with the writing part, so you can spend more time on your content. Read our guides on <a href="youtube-tags-guide.html">tags</a>, <a href="youtube-title-guide.html">titles</a> and <a href="youtube-description-guide.html">descriptions</a> to learn the ideas behind the suggestions.</p>
+    <p>YouTube understands your video from its title, thumbnail, description, spoken words and the way viewers react. Tags play a smaller role than many people think, but a clear title and a useful description help the right viewers find you. Trenndly helps with the writing part, so you can spend more time on your content. Read our guides on <a href="/youtube-tags-guide">tags</a>, <a href="/youtube-title-guide">titles</a> and <a href="/youtube-description-guide">descriptions</a> to learn the ideas behind the suggestions.</p>
 
     <h3>Check your hook before you publish</h3>
-    <p>The first ten seconds decide whether people keep watching. The Suggestion tool scores your opening, explains what works and what to fix, and writes stronger first lines in your video's language. Our <a href="youtube-hook-guide.html">hook guide</a> shows how to apply the same ideas yourself.</p>
+    <p>The first ten seconds decide whether people keep watching. The Suggestion tool scores your opening, explains what works and what to fix, and writes stronger first lines in your video's language. Our <a href="/youtube-hook-guide">hook guide</a> shows how to apply the same ideas yourself.</p>
 
     <h3>Research competitors the honest way</h3>
-    <p>Tag Finder shows the public tags, description and stats of any YouTube video. Compare Tags shows which tags a competitor uses that you do not, and Channel Planner finds the weekday that gets the best average views on a channel. Use them to learn patterns, not to copy. See <a href="youtube-competitor-research.html">how to do competitor research without copying</a>.</p>
+    <p>Tag Finder shows the public tags, description and stats of any YouTube video. Compare Tags shows which tags a competitor uses that you do not, and Channel Planner finds the weekday that gets the best average views on a channel. Use them to learn patterns, not to copy. See <a href="/youtube-competitor-research">how to do competitor research without copying</a>.</p>
 
     <h3>Tools for AI video creators</h3>
-    <p>Video Prompt turns an idea or a video into a character image prompt and scene-by-scene prompts for AI image and video tools. Viral Stories writes story ideas you can turn into prompts. Watermark Remover removes the visible watermark from your own Gemini or Veo videos, right in your browser. If you publish AI videos, please read <a href="youtube-ai-content-disclosure-guide.html">how to disclose AI content on YouTube</a> and our <a href="ai-video-prompt-guide.html">prompt writing guide</a>.</p>
+    <p>Video Prompt turns an idea or a video into a character image prompt and scene-by-scene prompts for AI image and video tools. Viral Stories writes story ideas you can turn into prompts. Watermark Remover removes the visible watermark from your own Gemini or Veo videos, right in your browser. If you publish AI videos, please read <a href="/youtube-ai-content-disclosure-guide">how to disclose AI content on YouTube</a> and our <a href="/ai-video-prompt-guide">prompt writing guide</a>.</p>
 
     <h3>Your privacy</h3>
-    <p>Videos you upload for analysis are used only to create your result and are deleted automatically when the analysis finishes. Watermark Remover works inside your browser and never uploads your video. Details are in our <a href="privacy-policy.html">Privacy Policy</a>, and quick answers are on the <a href="faq.html">FAQ page</a>.</p>
+    <p>Videos you upload for analysis are used only to create your result and are deleted automatically when the analysis finishes. Watermark Remover works inside your browser and never uploads your video. Details are in our <a href="/privacy-policy">Privacy Policy</a>, and quick answers are on the <a href="/faq">FAQ page</a>.</p>
   </div>
 </section>
   <section class="cta rv" id="ctaBand">
@@ -640,12 +691,13 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
 </div>
     <footer class="foot">
     <a class="brand" href="/"><img class="logo" src="data:image/jpeg;base64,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" alt="">Trenndly</a>
-    <a href="about.html" class="foot-link">About</a>
-<a href="blog.html" class="foot-link">Blog</a>
-<a href="contact.html" class="foot-link">Contact</a>
-<a href="privacy-policy.html" class="foot-link">Privacy Policy</a>
-<a href="terms.html" class="foot-link">Terms</a>
-    <a href="faq.html" class="foot-link">FAQ</a>
+    <a href="/about" class="foot-link">About</a>
+<a href="/blog" class="foot-link">Blog</a>
+<a href="/contact" class="foot-link">Contact</a>
+<a href="/privacy-policy" class="foot-link">Privacy Policy</a>
+<a href="/terms" class="foot-link">Terms</a>
+    <a href="/faq" class="foot-link">FAQ</a>
+    <a href="/youtube-earnings-calculator" class="foot-link">Earnings Calculator</a>
     <a href="#" class="foot-link hidden" id="fbLink">Contact us</a>
     <span>&copy; <span id="yr"></span> Trenndly. All rights reserved</span>
   </footer>
@@ -670,7 +722,6 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
         <div class="note"><i class="fa-regular fa-clock"></i> Saved for 7 days only, then deleted automatically</div>
     <div class="seg" id="hFilter">
       <button class="on" data-f="tags"><i class="fa-solid fa-tags"></i> Analyze</button>
-      <button data-f="hook"><i class="fa-solid fa-lightbulb"></i> Suggestion</button>
       <button data-f="ct"><i class="fa-solid fa-magnifying-glass"></i> Tag Finder</button>
       <button data-f="cmp"><i class="fa-solid fa-chart-line"></i> Competitor</button>
       <button data-f="pm"><i class="fa-solid fa-film"></i> Video Prompt</button>
@@ -818,7 +869,7 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
       <div class="cb-warn hidden" id="cbWarn"></div>
       <div class="cb-chips">
         <span class="cb-chip" title="Analyze video"><i class="fa-solid fa-tags"></i><b id="costTags">10</b></span>
-        <span class="cb-chip" title="Suggestion"><i class="fa-solid fa-lightbulb"></i><b id="costHook">5</b></span>
+        <span class="cb-chip" title="Viral Stories"><i class="fa-solid fa-wand-magic-sparkles"></i><b id="costStory">8</b></span>
         <span class="cb-chip" title="Video Prompt"><i class="fa-solid fa-film"></i><b id="costPrompt">6</b></span>
         <span class="cb-chip free" title="Tag Finder"><i class="fa-solid fa-magnifying-glass"></i>Free</span>
       </div>
@@ -854,7 +905,7 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
       <button class="btn ghost sm" id="dLogout">Log out</button>
     </div>
     <div class="drawer-links">
-      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="/privacy-policy">Privacy Policy</a>
       <a href="#" id="dFeedback">Feedback</a>
     </div>
   </div>
