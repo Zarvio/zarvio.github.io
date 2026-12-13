@@ -18,10 +18,10 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
 <link rel="apple-touch-icon" href="./assets/logo-Bx-P9irx.jpg?v=2">
 <meta name="theme-color" content="#10A37F">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
-  <script type="module" crossorigin src="./assets/main-D7Mz9tcN.js"></script>
+  <script type="module" crossorigin src="./assets/main-v6TpiChK.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-axk1WA_r.js">
   <link rel="stylesheet" crossorigin href="./assets/main-BYCWOBRS.css">
-  <link rel="stylesheet" crossorigin href="./assets/style-BmH1FZ7p.css">
+  <link rel="stylesheet" crossorigin href="./assets/style-DfasZnAq.css">
 </head>
 <body>
 
@@ -88,7 +88,7 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
 
     <button class="whatsnew hidden" id="wnew" aria-label="Dismiss update notice">
       <span class="new-badge">New</span>
-      <span>Watermark Remover, better quality</span>
+     <span>Video Prompt and new Earnings Calculator</span>
       <i class="wn-x" aria-hidden="true">&times;</i>
     </button>
     <span class="eyebrow">Free daily coins for YouTube creators</span>
@@ -108,11 +108,11 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
   <button class="modebtn" id="wmBtn" type="button" aria-label="Watermark Remover (Hot)">
   <span class="mode-ic" id="wmIc" aria-hidden="true"><i class="fa-solid fa-eraser"></i></span>
   <span id="wmLbl">Watermark</span>
-  <span class="hot-badge" id="wmHot" aria-hidden="true">HOT</span>
 </button>
   <button class="modebtn" id="pBtn" type="button" aria-label="AI video prompt">
     <span class="mode-ic" id="pIc" aria-hidden="true"><i class="fa-solid fa-film"></i></span>
     <span id="pLbl">Video Prompt</span>
+    <span class="hot-badge" aria-hidden="true">HOT</span>
   </button>
 </div>
     <div class="drop" id="drop">
@@ -323,7 +323,7 @@ if(!/bot|crawl|spider|mediapartners|google-inspectiontool|lighthouse|headless/i.
 (function () {
   try {
     document.documentElement.classList.remove("pre-mode");
-    var m = localStorage.getItem("trendly_mode");
+   var m = localStorage.getItem("trendly_mode") || "prompt";
     if (m !== "rpm" && m !== "ct" && m !== "prompt" && m !== "wm") return;
     var FILM = '<i class="fa-solid fa-film"></i>', HASH = '<i class="fa-solid fa-hashtag"></i>',
         BULB = '<i class="fa-solid fa-lightbulb"></i>', CHART = '<i class="fa-solid fa-chart-line"></i>';
