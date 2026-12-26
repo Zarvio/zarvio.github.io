@@ -72,7 +72,15 @@ function getVid() {
   return vidMem;
 }
 
+function logCopy() {
+  fetch(API_URL + "?action=pclog", { method: "POST", headers: { "Content-Type": "application/json", "X-Vid": getVid() }, body: "{}", keepalive: true }).catch(() => {});
+}
 async function writeClip(text) {
+  const ok = await doClip(text);
+  if (ok) logCopy();
+  return ok;
+}
+async function doClip(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
   const ta = el("textarea"); ta.value = text; ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
   document.body.append(ta); ta.select();
@@ -153,7 +161,7 @@ async function copy(text, card) {
   try {
     if (!loggedIn() && !(await guestAllowed())) return;
     const n = (+saved("trendly_pc", 0) || 0) + 1;
-    if (n % 2 === 0) return adThenCopy(text, card, () => keep("trendly_pc", n));   // 2, 4, 6... par ad
+if (n % 2 === 0) return adThenCopy(text, card, () => keep("trendly_pc", n));
     keep("trendly_pc", n);
     if (await writeClip(text)) toast("Copied"); else window.prompt("Copy this prompt:", text);
   } finally { copying = false; }
@@ -163,11 +171,15 @@ function adCard() {
   const card = el("article", "card ad-card");
   const tag = el("span", "", "Ad");
   tag.style.cssText = "font-size:10px;line-height:16px;text-align:center;color:var(--muted)";
+  const box = el("div", "sk");                       // ad aane tak shimmer
+  box.style.cssText = "width:160px;height:300px;margin:0 auto;border-radius:10px;overflow:hidden";
   const frame = el("iframe");
   frame.src = "/adframe160.html"; frame.width = 160; frame.height = 300;
   frame.title = "Advertisement"; frame.loading = "lazy"; frame.scrolling = "no";
-  frame.style.cssText = "border:0;display:block;margin:0 auto;color-scheme:light";
-  card.append(tag, frame);
+  frame.style.cssText = "border:0;display:block;color-scheme:light;opacity:0";
+  frame.onload = () => { box.classList.remove("sk"); frame.style.opacity = "1"; };
+  box.append(frame);
+  card.append(tag, box);
   return card;
 }
 function post(p, first) {
@@ -201,18 +213,20 @@ async function more() {
   if (busy || done) return;
   busy = true;
   const mine = run, feed = $("feed");
-const key = "trendly_list" + filter;
+  const sex = isCouple() ? "" : gender;
+ const key = "trendly_list" + filter + sex;
+  shown = filter + "|" + sex;
   const old = page === 0 ? saved(key, []) : [];
   (old.length ? old : ["", "", "", ""]).forEach((u) => feed.append(skeleton(u)));
   $("msg").textContent = "";
   try {
-    const rows = await get("select=*&order=created_at.desc,id.desc&limit=" + PAGE + "&offset=" + page * PAGE + filter);
+        const rows = await get("select=*&order=created_at.desc,id.desc&limit=" + PAGE + "&offset=" + page * PAGE + filter + (sex ? "&gender=eq." + sex : ""));
     if (mine !== run) return;
     feed.querySelectorAll(".ghost").forEach((g) => g.remove());
-        rows.forEach((p, i) => {
+rows.forEach((p, i) => {
       feed.append(post(p, page === 0 && i < 4));
       const n = feed.querySelectorAll(".card:not(.ad-card)").length;
-      if (n % 11 === 5 || n % 11 === 0) feed.append(adCard());
+     if (n === 2 || n === 6) feed.append(adCard());
     });
 if (page === 0) keep(key, rows.map((p) => p.image_url));
     page++;
@@ -233,10 +247,35 @@ if (page === 0) keep(key, rows.map((p) => p.image_url));
 const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) more(); }, { rootMargin: "600px" });
 function watch() { io.unobserve($("end")); if (!done) io.observe($("end")); }
 
+const isCouple = () => /couple/i.test(decodeURIComponent(filter));
+const views = {};
+let shown = "";
 function pick(value, button) {
-  run++; page = 0; busy = false; done = false; filter = value;
-  $("feed").replaceChildren();
+  const feed = $("feed");
+  const cards = [...feed.querySelectorAll(".card:not(.ghost)")];
+  if (cards.length) views[shown] = { cards, page, done };   // purana view yaad rakho
+
+  run++; busy = false; filter = value;
+  gbox.hidden = isCouple();
+  xbtn.hidden = !gender;
   document.querySelectorAll(".chip").forEach((b) => b.classList.toggle("on", b === button));
+
+  const key = filter + "|" + (isCouple() ? "" : gender);
+  const old = views[key];
+  if (old) {                                  // pehle se loaded hai, turant dikhao
+    shown = key; page = old.page; done = old.done;
+  old.cards.forEach((c) => {
+      c.style.animation = "none";
+      const f = c.querySelector("iframe");
+      if (f) { f.style.opacity = "0"; f.parentNode.classList.add("sk"); }
+    });
+    feed.replaceChildren(...old.cards);
+    $("msg").textContent = "";
+    watch();
+    return;
+  }
+  page = 0; done = false;
+  feed.replaceChildren();
   more();
 }
 
@@ -265,6 +304,50 @@ async function cats() {
     });
   } catch (e) { box.replaceChildren(); }
 }
+/* ---------- Gender filter ---------- */
+var gender = saved("trendly_gender", "");
+document.head.append(el("style", "",
+  "#gender{position:relative;margin-left:auto}" +
+  ".fbtn{display:flex;align-items:center;gap:8px;padding:9px 20px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}" +
+    ".fmenu{position:absolute;top:calc(100% + 8px);right:0;width:160px;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.25);z-index:4;animation:up .2s ease}" +
+  ".fmenu[hidden]{display:none}" +
+  ".gchip{display:block;width:100%;padding:10px;border:0;border-radius:9px;background:none;color:var(--ink)}" +
+  ".gchip.on{background:var(--green);color:#fff}"));
+
+const gbox = el("div"); gbox.id = "gender";
+const fbtn = el("button", "fbtn"); fbtn.type = "button";
+const menu = el("div", "fmenu"); menu.hidden = true;
+const options = [["", "Both"], ["male", "Male"], ["female", "Female"]];
+const label = () => {
+  const found = options.find((o) => o[0] === gender);
+  fbtn.innerHTML = '<i class="fa-solid fa-filter"></i><span></span>';
+  fbtn.lastChild.textContent = gender && found ? found[1] : "Filter";
+};
+options.forEach(([value, name]) => {
+  const b = el("button", "gchip" + (value === gender ? " on" : ""), name); b.type = "button";
+  b.onclick = () => {
+    gender = value; keep("trendly_gender", value);
+    menu.querySelectorAll(".gchip").forEach((x) => x.classList.toggle("on", x === b));
+    menu.hidden = true;
+    label();
+    pick(filter, document.querySelector(".chip.on"));
+  };
+  menu.append(b);
+});
+fbtn.onclick = () => { menu.hidden = !menu.hidden; };
+document.addEventListener("click", (e) => { if (!gbox.contains(e.target)) menu.hidden = true; });
+label();
+const xbtn = el("button", "xbtn"); xbtn.type = "button";
+xbtn.setAttribute("aria-label", "Remove filter");
+xbtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+xbtn.hidden = !gender;
+xbtn.onclick = () => menu.firstChild.click();   // "Both" lag jayega
+document.head.append(el("style", "",
+  "#gender{display:flex;align-items:stretch}#gender[hidden],.xbtn[hidden]{display:none}" +
+  "#gender:has(.xbtn:not([hidden])) .fbtn{border-radius:999px 0 0 999px;border-right:0;padding-right:12px}" +
+  ".xbtn{padding:0 14px 0 10px;border-radius:0 999px 999px 0;border:1px solid var(--line);border-left:1px solid var(--muted);background:var(--surface);color:var(--ink)}"));
+gbox.append(fbtn, xbtn, menu);
+document.querySelector("header").append(gbox);
 const sizer = new ResizeObserver((list) => list.forEach(({ target }) => {
   target.style.gridRowEnd = "span " + Math.ceil(target.offsetHeight + 14);
 }));
