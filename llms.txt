@@ -1,0 +1,10 @@
+# Trenndly
+
+> Website (https://trenndly.me) to watch YouTube together: private rooms of up to 5 people, synced playback and live chat, no app or account. Independent of YouTube.
+
+## Pages
+- [How Trenndly works](https://trenndly.me/how-it-works): Create a room, invite friends and watch YouTube in sync with live chat.
+- [Frequently asked questions](https://trenndly.me/faq): Answers about rooms, coins, sync and videos on Trenndly.
+- [How to plan a long-distance watch night](https://trenndly.me/long-distance-watch-party): Practical ideas for watching videos with friends or a partner who lives far away.
+- [Fix sync and buffering problems](https://trenndly.me/fix-youtube-sync): What to try when a shared YouTube video lags, buffers or falls out of step.
+- [Guides](https://trenndly.me/guides): Articles on watching YouTube together with Trenndly.
