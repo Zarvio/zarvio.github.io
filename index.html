@@ -11,7 +11,24 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="canonical" href="https://trenndly.me/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Trenndly","url":"https://trenndly.me","applicationCategory":"EntertainmentApplication","operatingSystem":"Web","description":"Watch YouTube together in private rooms with synced playback and live chat."}</script>
-  <script type="module" crossorigin src="/assets/main-Cmcc2z8s.js"></script>
+<script>
+window.APP_VERSION = "8.2.3";
+addEventListener("load", async () => {
+  try {
+    const r = await fetch("./version.json?t=" + Date.now(), { cache: "no-store" });
+    const { v } = await r.json();
+    if (v === APP_VERSION || sessionStorage.getItem("updated") === v) return;
+    sessionStorage.setItem("updated", v);   // baar baar reload na ho
+    const files = performance.getEntriesByType("resource")
+      .map(e => e.name)
+      .filter(u => u.startsWith(location.origin) && !u.includes("version.json"));
+    await Promise.allSettled([location.href.split("#")[0], ...files]
+      .map(u => fetch(u, { cache: "reload" })));
+    location.reload();
+  } catch {}
+});
+</script>
+  <script type="module" crossorigin src="/assets/main-BJmeJ_fU.js"></script>
   <link rel="stylesheet" crossorigin href="/assets/style-DIngz2VH.css">
 </head>
 <body>
